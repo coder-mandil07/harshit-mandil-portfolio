@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%" role="img" aria-label="Illustration of a student developer with AI and code elements">
+  <defs>
+    <linearGradient id="avatar-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="ai-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="400" rx="24" fill="url(#avatar-bg)"/>
+
+  <!-- Subtle Tech Grid & Nodes -->
+  <g opacity="0.15" stroke="#94a3b8" stroke-width="1.5">
+    <line x1="60" y1="60" x2="340" y2="60"/>
+    <line x1="60" y1="140" x2="340" y2="140"/>
+    <line x1="60" y1="220" x2="340" y2="220"/>
+    <line x1="60" y1="300" x2="340" y2="300"/>
+    <line x1="100" y1="40" x2="100" y2="360"/>
+    <line x1="200" y1="40" x2="200" y2="360"/>
+    <line x1="300" y1="40" x2="300" y2="360"/>
+  </g>
+
+  <!-- Neural Network Graphic Accent -->
+  <g opacity="0.4">
+    <circle cx="80" cy="90" r="6" fill="#38bdf8"/>
+    <circle cx="140" cy="60" r="4" fill="#06b6d4"/>
+    <circle cx="320" cy="100" r="5" fill="#10b981"/>
+    <circle cx="300" cy="180" r="4" fill="#38bdf8"/>
+    <line x1="80" y1="90" x2="140" y2="60" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="320" y1="100" x2="300" y2="180" stroke="#10b981" stroke-width="1.5"/>
+  </g>
+
+  <!-- Central Neutral Student Developer Silhouette / Avatar -->
+  <!-- Head -->
+  <circle cx="200" cy="145" r="52" fill="#334155"/>
+  <circle cx="200" cy="140" r="46" fill="#64748b"/>
+  
+  <!-- Shoulders & Torso -->
+  <path d="M120 295 C120 220, 150 215, 200 215 C250 215, 280 220, 280 295 Z" fill="#334155"/>
+  <path d="M135 295 C135 235, 160 228, 200 228 C240 228, 265 235, 265 295 Z" fill="url(#accent-grad)"/>
+
+  <!-- Laptop / Code Workspace Indicator -->
+  <rect x="140" y="270" width="120" height="75" rx="8" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+  <rect x="150" y="280" width="100" height="55" rx="4" fill="#1e293b"/>
+  
+  <!-- Code Snippet Glyphs on Laptop Screen -->
+  <path d="M165 295 L158 302 L165 309" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M175 295 L182 302 L175 309" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <line x1="190" y1="298" x2="235" y2="298" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="165" y1="318" x2="225" y2="318" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="165" y1="326" x2="205" y2="326" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Laptop Base -->
+  <path d="M125 345 L275 345 L265 355 L135 355 Z" fill="#475569"/>
+
+  <!-- Student AI Badge Tag -->
+  <g transform="translate(110, 360)">
+    <rect width="180" height="26" rx="13" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="90" y="17" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="0.5">B.TECH AI &amp; ML STUDENT</text>
+  </g>
+</svg>
