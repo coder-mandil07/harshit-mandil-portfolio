@@ -1,9 +1,10 @@
 /**
  * HTML5 Semantic & Accessible Portfolio - Vanilla JavaScript
- * Progressive enhancement interactions: Accessible Nav, Project Filter, Form Feedback
+ * Core modules: Light/Dark Theme Controller, Accessible Nav, Project Filter, Form Feedback
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initMobileNav();
   initProjectFilter();
   initContactForm();
@@ -11,7 +12,63 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * 1. Accessible Mobile Navigation Drawer
+ * 1. Dynamic Light/Dark Mode Theme Controller
+ */
+function initThemeToggle() {
+  const themeToggle = document.getElementById('theme-toggle');
+  const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function getEffectiveTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      return savedTheme;
+    }
+    return mediaQuery.matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme, save = false) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (metaColorScheme) {
+      metaColorScheme.setAttribute('content', theme === 'dark' ? 'dark' : 'light');
+    }
+
+    if (themeToggle) {
+      const isDark = theme === 'dark';
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeToggle.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+
+    if (save) {
+      localStorage.setItem('theme', theme);
+    }
+  }
+
+  // Initialize theme on load
+  const initialTheme = getEffectiveTheme();
+  applyTheme(initialTheme, false);
+
+  // Toggle button click handler
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || getEffectiveTheme();
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(newTheme, true);
+    });
+  }
+
+  // Listen for OS system theme changes (if user hasn't explicitly set a preference)
+  mediaQuery.addEventListener('change', (e) => {
+    const savedTheme = localStorage.getItem('theme');
+    if (!savedTheme) {
+      applyTheme(e.matches ? 'dark' : 'light', false);
+    }
+  });
+}
+
+/**
+ * 2. Accessible Mobile Navigation Drawer
  */
 function initMobileNav() {
   const navToggle = document.getElementById('nav-toggle');
@@ -30,7 +87,8 @@ function initMobileNav() {
     navList.classList.add('is-open');
   }
 
-  navToggle.addEventListener('click', () => {
+  navToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
     const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
     if (isExpanded) {
       closeMenu();
@@ -66,7 +124,7 @@ function initMobileNav() {
 }
 
 /**
- * 2. Progressive Enhancement: Project Filter
+ * 3. Progressive Enhancement: Project Filter
  */
 function initProjectFilter() {
   const filterButtons = document.querySelectorAll('.filter-btn');
@@ -106,7 +164,7 @@ function initProjectFilter() {
 }
 
 /**
- * 3. Accessible Contact Form Validation & Submission
+ * 4. Accessible Contact Form Validation & Submission
  */
 function initContactForm() {
   const contactForm = document.getElementById('contact-form');
@@ -145,14 +203,12 @@ function initContactForm() {
     const input = document.getElementById(fieldConfig.id);
     if (input) {
       input.addEventListener('blur', () => {
-        // Only validate on blur if field has value or was touched
         if (input.value.trim().length > 0) {
           validateField(fieldConfig);
         }
       });
 
       input.addEventListener('input', () => {
-        // If it was already invalid, clear error as user fixes it
         if (input.getAttribute('aria-invalid') === 'true') {
           validateField(fieldConfig);
         }
@@ -205,7 +261,7 @@ function initContactForm() {
 }
 
 /**
- * 4. Auto-update footer copyright year
+ * 5. Auto-update footer copyright year
  */
 function updateCopyrightYear() {
   const yearElement = document.getElementById('current-year');
